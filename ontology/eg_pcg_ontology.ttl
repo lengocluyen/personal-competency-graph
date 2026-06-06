@@ -1,0 +1,68 @@
+@prefix pcg: <https://w3id.org/eg-pcg#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+pcg:Learner a rdfs:Class .
+pcg:Artifact a rdfs:Class .
+pcg:CourseDescription a rdfs:Class ; rdfs:subClassOf pcg:Artifact .
+pcg:LearningObjective a rdfs:Class ; rdfs:subClassOf pcg:Artifact .
+pcg:AssessmentDescription a rdfs:Class ; rdfs:subClassOf pcg:Artifact .
+pcg:LearningActivity a rdfs:Class ; rdfs:subClassOf pcg:Artifact .
+
+pcg:Competency a rdfs:Class .
+pcg:CompetencyClaim a rdfs:Class .
+pcg:Evidence a rdfs:Class .
+pcg:EvidenceStrength a rdfs:Class .
+pcg:ClaimStatus a rdfs:Class .
+pcg:PedagogicalAction a rdfs:Class .
+
+pcg:NoEvidence a pcg:EvidenceStrength .
+pcg:Mention a pcg:EvidenceStrength .
+pcg:Exposure a pcg:EvidenceStrength .
+pcg:Practice a pcg:EvidenceStrength .
+pcg:Demonstration a pcg:EvidenceStrength .
+pcg:StrongEvidence a pcg:EvidenceStrength .
+
+pcg:Unsupported a pcg:ClaimStatus .
+pcg:Mentioned a pcg:ClaimStatus .
+pcg:Exposed a pcg:ClaimStatus .
+pcg:Practiced a pcg:ClaimStatus .
+pcg:Demonstrated a pcg:ClaimStatus .
+pcg:StronglySupported a pcg:ClaimStatus .
+
+pcg:hasCompetencyClaim a rdf:Property ;
+    rdfs:domain pcg:Learner ;
+    rdfs:range pcg:CompetencyClaim .
+
+pcg:claimsCompetency a rdf:Property ;
+    rdfs:domain pcg:CompetencyClaim ;
+    rdfs:range pcg:Competency .
+
+pcg:supportedBy a rdf:Property ;
+    rdfs:domain pcg:CompetencyClaim ;
+    rdfs:range pcg:Evidence .
+
+pcg:extractedFrom a rdf:Property ;
+    rdfs:domain pcg:Evidence ;
+    rdfs:range pcg:Artifact .
+
+pcg:evidenceText a rdf:Property ;
+    rdfs:domain pcg:Evidence ;
+    rdfs:range xsd:string .
+
+pcg:hasEvidenceStrength a rdf:Property ;
+    rdfs:domain pcg:CompetencyClaim ;
+    rdfs:range pcg:EvidenceStrength .
+
+pcg:hasClaimStatus a rdf:Property ;
+    rdfs:domain pcg:CompetencyClaim ;
+    rdfs:range pcg:ClaimStatus .
+
+pcg:hasConfidence a rdf:Property ;
+    rdfs:domain pcg:CompetencyClaim ;
+    rdfs:range xsd:float .
+
+pcg:pedagogicalAction a rdf:Property ;
+    rdfs:domain pcg:Evidence ;
+    rdfs:range pcg:PedagogicalAction .

@@ -1,0 +1,46 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix pcg: <https://w3id.org/eg-pcg#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pcg:CompetencyClaimShape
+    a sh:NodeShape ;
+    sh:targetClass pcg:CompetencyClaim ;
+    sh:property [
+        sh:path pcg:claimsCompetency ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A competency claim must claim exactly one competency." ;
+    ] ;
+    sh:property [
+        sh:path pcg:supportedBy ;
+        sh:minCount 1 ;
+        sh:message "A competency claim must be supported by at least one evidence node." ;
+    ] ;
+    sh:property [
+        sh:path pcg:hasEvidenceStrength ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A competency claim must have one evidence strength." ;
+    ] ;
+    sh:property [
+        sh:path pcg:hasConfidence ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:datatype xsd:float ;
+        sh:message "Confidence must be a float between 0 and 1." ;
+    ] .
+
+pcg:EvidenceShape
+    a sh:NodeShape ;
+    sh:targetClass pcg:Evidence ;
+    sh:property [
+        sh:path pcg:extractedFrom ;
+        sh:minCount 1 ;
+        sh:message "Every evidence node must come from a source artifact." ;
+    ] ;
+    sh:property [
+        sh:path pcg:evidenceText ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Every evidence node must include the evidence text span." ;
+    ] .

@@ -1,0 +1,21 @@
+@prefix pcg: <https://w3id.org/eg-pcg#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pcg:Learner_001 a pcg:Learner ;
+    pcg:hasCompetencyClaim pcg:Claim_001 .
+
+pcg:Claim_001 a pcg:CompetencyClaim ;
+    pcg:claimsCompetency pcg:SQLQueryWriting ;
+    pcg:supportedBy pcg:Evidence_001 ;
+    pcg:hasEvidenceStrength pcg:Demonstration ;
+    pcg:hasClaimStatus pcg:Demonstrated ;
+    pcg:hasConfidence "0.84"^^xsd:float .
+
+pcg:SQLQueryWriting a pcg:Competency .
+
+pcg:Evidence_001 a pcg:Evidence ;
+    pcg:extractedFrom pcg:Artifact_001 ;
+    pcg:evidenceText "write SQL queries using JOIN and GROUP BY" ;
+    pcg:pedagogicalAction pcg:Demonstrate .
+
+pcg:Artifact_001 a pcg:LearningObjective .
